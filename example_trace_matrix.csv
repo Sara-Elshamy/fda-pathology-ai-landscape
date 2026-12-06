@@ -1,0 +1,18 @@
+﻿id,type,text,links,result,model_version
+REQ-01,requirement,Flag slides with suspected carcinoma for priority review,,,
+REQ-02,requirement,Sensitivity >= 0.95 at slide level on the locked validation set,,,
+REQ-03,requirement,Display heatmap of suspicious regions over the whole-slide image,,,
+REQ-04,requirement,Reject slides with scan quality below threshold and tell the user why,,,
+REQ-05,requirement,Log model version and input checksum for every case,,,
+HAZ-01,hazard,False negative: cancer slide not prioritized -> delayed diagnosis,,,
+HAZ-02,hazard,Out-of-focus scan analyzed as if valid,,,
+HAZ-03,hazard,Stain/scanner shift at a new site lowers sensitivity,,,
+RC-01,risk_control,Device is an aid only: pathologist reviews every slide regardless of flag,HAZ-01,,
+RC-02,risk_control,Scan-quality gate blocks analysis below focus threshold,HAZ-02,,
+RC-03,risk_control,Site-level performance check on 200 local slides before go-live,,,
+TST-01,test,Prioritization accuracy on locked validation set (n=1200),REQ-01;REQ-02,pass,model-v2.1
+TST-02,test,Heatmap overlay renders on 3 viewer versions,REQ-03,pass,model-v2.1
+TST-03,test,Blurred-slide rejection with user message,REQ-04;RC-02,fail,model-v2.1
+TST-04,test,Audit log contains version + checksum,REQ-05,pass,model-v2.0
+TST-05,test,Workflow labeling review: 'aid only' warning shown,RC-01,pass,model-v2.1
+TST-06,test,Legacy colour calibration test,,pass,model-v1.4

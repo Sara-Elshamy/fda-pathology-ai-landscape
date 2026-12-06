@@ -1,0 +1,7 @@
+severity,id,issue,text
+HIGH,HAZ-03,hazard has no risk control,Stain/scanner shift at a new site lowers sensitivity
+HIGH,RC-03,risk control is never verified,Site-level performance check on 200 local slides before go-live
+HIGH,TST-03,result is 'fail',Blurred-slide rejection with user message
+HIGH,TST-04,"evidence is for model-v2.0, release is model-v2.1",Audit log contains version + checksum
+HIGH,TST-06,"evidence is for model-v1.4, release is model-v2.1",Legacy colour calibration test
+MEDIUM,TST-06,orphan test (traces to nothing),Legacy colour calibration test
